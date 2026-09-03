@@ -5,3 +5,5 @@
 #S
 .Data
 *.DS_Store
+
+scratch/*
