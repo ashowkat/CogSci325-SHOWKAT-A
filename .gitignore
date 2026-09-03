@@ -1,0 +1,7 @@
+#History files 
+.Rhistory
+.Rapphistory
+
+#S
+.Data
+*.DS_Store
