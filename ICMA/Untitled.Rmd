@@ -1,0 +1,14 @@
+---
+title: "D2SC ICMAs"
+output: html_notebook
+author: "Aleezah Showkat"
+date: "2026-09-03"
+---
+# ICMA Sep 3 2026 
+
+```{r}
+plot(cars)
+```
+
+## The plot shows the relationship between the speed and distance of cars.  
+
