@@ -12,3 +12,30 @@ plot(cars)
 
 ## The plot shows the relationship between the speed and distance of cars.  
 
+# ICMA 9/10/2026
+
+```{r}
+library(tidyverse)
+library(palmerpenguins)
+ggplot(data = penguins, 
+      mapping = aes(x = flipper_length_mm, 
+                    y = bill_length_mm)) +
+  geom_point()
+```
+
+```{r}
+ggplot(data = PlantGrowth, mapping = aes(y=weight, x=group)) +
+  geom_point()
+
+```
+## This is tidy data since each variable forms a column, each observation forms a row, and each cell is a single measurement.
+```{r}
+ggplot(data = PlantGrowth, mapping = aes(y=weight, x=group)) +
+  geom_point(alpha=0.5) +
+  stat_summary(geom = "pointrange",
+               fun.data = "mean_se",
+               color = "purple")
+```
+
+
+
