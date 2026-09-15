@@ -29,6 +29,7 @@ ggplot(data = PlantGrowth, mapping = aes(y=weight, x=group)) +
 
 ```
 ## This is tidy data since each variable forms a column, each observation forms a row, and each cell is a single measurement.
+
 ```{r}
 ggplot(data = PlantGrowth, mapping = aes(y=weight, x=group)) +
   geom_point(alpha=0.5) +
@@ -38,4 +39,15 @@ ggplot(data = PlantGrowth, mapping = aes(y=weight, x=group)) +
 ```
 
 
+# ICMA (9/15/2026): Box and Whiskers Plot
+
+```{r}
+PlantGrowth |> 
+ggplot(aes(y=weight, x=group)) + 
+  geom_boxplot(width = 0.2)
+```
+
+```{r}
+library(nycflights13)
+```
 
