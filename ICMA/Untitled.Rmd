@@ -49,5 +49,31 @@ ggplot(aes(y=weight, x=group)) +
 
 ```{r}
 library(nycflights13)
+glimpse(flights)
+flights |> 
+  filter(month == 1 & day == 1)
+
+#for or:
+#flights |> 
+  #filter(dest == "IAH" | dest == "HOU") or you can do filter(dest %in% ("IAH","HOU"))
+
+flights |> 
+  arrange(year, month, day, dep_time)
+
+flights |>  arrange(desc(month))
+
 ```
+
+
+```{r}
+flights |> 
+  filter(arr_delay > 120 & dep_delay <= 0) |> 
+  arrange(dep_delay)
+
+#you can also do in this order:
+#flights |> 
+  # arrange(dep_delay) |> 
+  #filter(arr_delay > 120 & dep_delay <= 0)
+```
+
 
