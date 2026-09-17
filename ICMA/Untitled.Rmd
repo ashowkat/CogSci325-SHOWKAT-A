@@ -76,4 +76,21 @@ flights |>
   #filter(arr_delay > 120 & dep_delay <= 0)
 ```
 
+# ICMA 9/17/26: slice_ examples
+
+```{r}
+flights |> 
+  group_by(month) |> 
+  slice_max(dep_delay, n=2)
+```
+```{r}
+flights |> 
+  group_by(month) |> 
+  summarise(mean_delay = mean(arr_delay, na.rm = TRUE),
+            sd_delay = sd(arr_delay, na.rm = TRUE),
+           number_late = sum(arr_delay>0, na.rm = TRUE),
+            total_number = n()) |> 
+           mutate(percentage_late = number_late/total_number)
+```
+
 

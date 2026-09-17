@@ -5,35 +5,32 @@ author: Aleezah Showkat
 date: "2026-09-14"
 ---
 
-# The Data
-## The data is data set gives the measurements in centimeters of the variables sepal length, sepal width, petal
-length and petal width, respectively, for 50 flowers from each of 3 species of iris. The species are Iris
-setosa, versicolor, and virginica
+# The Data 
+### The data used in this assignment is from the iris data set. The data set includes sepal length, sepal width, petal length and petal width for 50 flowers from each of 3 species of iris. The 3 species of iris are iris setosa, versicolor, and virginica.
 
 
 # Research Questions
-## 1. ?
-## 2. ?
+### 1. ?
+### 2. ?
 # Plots 
-
-## Relation between Sepal length and Petal length
 
 ```{r}
 library(ggplot2)
 ggplot(data = iris, 
       mapping = aes(x = Sepal.Length, 
                     y = Petal.Length, color=Species)) +
-  geom_point() 
+  geom_point() +
+   labs(title = "Relation between Sepal length and Petal length")
 ```
 
-## Relation between 
 
 ```{r}
 ggplot(data = iris, 
       mapping = aes(x = Sepal.Width, 
                     y = Petal.Width)) +
-  geom_point()
+  geom_point() +
+  labs(title = "Relation between")
 ```
 
 # Conclusions
-## In conclusion...
+### From the plots, we can see... 
