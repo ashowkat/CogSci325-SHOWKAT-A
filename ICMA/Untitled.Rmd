@@ -90,7 +90,11 @@ flights |>
             sd_delay = sd(arr_delay, na.rm = TRUE),
            number_late = sum(arr_delay>0, na.rm = TRUE),
             total_number = n()) |> 
-           mutate(percentage_late = number_late/total_number)
+           mutate(percentage_late = number_late/total_number) |> 
+  ggplot(aes(y= percentage_late, x=month)) +
+  geom_line() + 
+  scale_x_continuous(breaks = 1:12) +
+  ylim(0, 0.55)
 ```
 
 
