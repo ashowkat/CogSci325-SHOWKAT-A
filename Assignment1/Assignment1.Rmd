@@ -2,35 +2,41 @@
 title: "Assignment 1"
 output: html_document
 author: Aleezah Showkat
-date: "2026-09-14"
+date: "2026-09-18"
 ---
 
 # The Data 
-### The data used in this assignment is from the iris data set. The data set includes sepal length, sepal width, petal length and petal width for 50 flowers from each of 3 species of iris. The 3 species of iris are iris setosa, versicolor, and virginica.
+##### The data used in this assignment is from the iris data set. The data set includes sepal length, sepal width, petal length and petal width for 50 flowers from each of 3 species of iris. The 3 species of iris are iris setosa, versicolor, and virginica.
 
 
 # Research Questions
-### 1. ?
-### 2. ?
+#### 1. Are petal length and sepal length related to each other?
+#### 2. Does petal length differ between the 3 iris species? 
+
 # Plots 
 
 ```{r}
 library(ggplot2)
 ggplot(data = iris, 
-      mapping = aes(x = Sepal.Length, 
-                    y = Petal.Length, color=Species)) +
+      mapping = aes(x = Petal.Length, 
+                    y = Sepal.Length)) +
   geom_point() +
-   labs(title = "Relation between Sepal length and Petal length")
+   labs(title = "Relation between Petal length and Sepal length",
+        x = "Petal Length (cm)",
+        y = "Sepal Length (cm)")
 ```
 
 
 ```{r}
 ggplot(data = iris, 
-      mapping = aes(x = Sepal.Width, 
-                    y = Petal.Width)) +
+      mapping = aes(x = Species, 
+                    y = Petal.Length, color= Species)) +
   geom_point() +
-  labs(title = "Relation between")
+  labs(title = "Relation Between Petal Length Among the 3 Iris Species",
+       x = "Species",
+       y = "Petal Length (cm)")
 ```
 
 # Conclusions
-### From the plots, we can see... 
+##### From the first plot, we can see that as the petal length increases, the sepal length also increases. However, this only occurs from petal lengths 2.5cm and greater. Before that, we can see there is a cluster of points around the 1cm-2cm petal length which varies in sepal length. 
+##### In the second plot, we can see that the petal lengths differ between the 3 species. For the Setosa species, the petal length varies from around 1cm-2cm. For the Versicolor species, the petal length varies from around 3cm-5cm. For the Virginica species, the petal length varies from around 4.5cm-7cm. 
