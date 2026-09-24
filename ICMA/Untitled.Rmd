@@ -96,5 +96,21 @@ flights |>
   scale_x_continuous(breaks = 1:12) +
   ylim(0, 0.55)
 ```
+# ICMA 9/22/26 : Spacing Examples
+
+```{r chnk-lbl, echo=TRUE}
+library(nycflights13)
+
+summary <- flights |> 
+  group_by( tailnum
+            ) |> 
+  summarize(
+    DELAY = mean(arr_delay, na.rm = TRUE), n=n())
+delay_summary <- flights |> 
+  group_by(tailnum) |> 
+  summarize(mean_delay = mean(arr_delay, na.rm = TRUE), 
+            n_flights=n())
+  
+```
 
 
