@@ -113,4 +113,10 @@ delay_summary <- flights |>
   
 ```
 
+# ICMA 9/29/26
+
+```{r}
+read_csv("Week5-1_ClassData.csv")
+```
+
 
