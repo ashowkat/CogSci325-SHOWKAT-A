@@ -1,0 +1,45 @@
+---
+title: "Data Exercise 1"
+output: html_notebook
+---
+
+```{r}
+plot(cars)
+```
+```{r}
+library(tidyverse)
+```
+
+```{r}
+data <- read_csv("Bats_Balls_2025-10-02.csv")
+data
+```
+```{r}
+data |> head()
+data <- read_csv("Bats_Balls_2025-10-02.csv") |> filter(DistributionChannel == "anonymous" & Finished == "True")
+data
+```
+```{r}
+data <- read_csv("Bats_Balls_2025-10-02.csv") |> 
+  filter(DistributionChannel == "anonymous" & Progress == "100") |> 
+  rename(
+    subject_id = ResponseId,
+    date = EndDate,
+    cost_pencil_control = `Pencil Control`,
+    cost_magazine_control = Magazine_Control,
+    cost_magazine_standard = `Magazine Standard`,
+    cost_pencil_standard = Pencil_Standard
+  )
+data
+```
+```{r}
+data_cost <- data |> 
+  select(subject_id, date,
+         contains("cost"))
+data_cost
+```
+
+
+
+
+

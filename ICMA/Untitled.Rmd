@@ -137,7 +137,11 @@ billboard |>
 # ICMA 9/29/26
 
 ```{r}
-read_csv("Week5-1_ClassData.csv")
+class_data <- read_csv("Week5-1_ClassData.csv",
+                       col_types = list(bonusPayment + col_number()),
+                       na = c("N/A", ".")) |> 
+  rename(bonus_payment = bonusPayment)
+class_data
 ```
 
 
