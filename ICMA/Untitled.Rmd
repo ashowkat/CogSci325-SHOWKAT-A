@@ -144,4 +144,37 @@ class_data <- read_csv("Week5-1_ClassData.csv",
 class_data
 ```
 
+# ICMA 10/8/26
+
+## ICMA question: what's the difference between these two code chunks? Are the outputs the same?
+### The first code chunk uses mapping for aes whereas the second chunk doesn't, however, the outputs are the same.
+
+
+```{r}
+mpg |> 
+  ggplot(mapping = aes(y = hwy, x = displ, color = manufacturer)) + 
+  geom_point()
+```
+
+```{r}
+mpg |> 
+  ggplot(aes(y = hwy, x = displ, color = manufacturer)) + 
+  geom_point()
+```
+
+## ICMA question: what are these warnings about and why should we worry about them?
+### These warnings explain that the code is using too many shapes for the manufacturers (since it's trying to use more shapes than there are in ggplot2). We should worry about them because it means that some of the manufacture points won't show up as there isn't a shape for them to be plotted with.
+
+```{r}
+mpg |> 
+  ggplot(aes(y = hwy, x = displ, shape = manufacturer)) + 
+  geom_point()
+```
+
+```{r}
+ggplot(mpg, aes(x = displ, y = hwy)) + 
+  geom_point(aes(color = class)) + 
+  geom_smooth(aes(color = 'black'))
+```
+
 
