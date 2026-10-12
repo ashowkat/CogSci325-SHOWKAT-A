@@ -1,0 +1,87 @@
+---
+title: "Assignment 2"
+author: "Aleezah Showkat"
+date: "2026-10-11"
+output: html_document
+---
+
+```{r setup, include = FALSE}
+library(tidyverse)
+library(ggplot2)
+```
+
+# Introduction
+
+#### This experiment studies if children from 4 to 6 years old understand the quantifier "most" is dependent on context. 
+
+#### In the experiment, children are shown either discrete quantities, such as countable objects, or continuous quantities, such as areas that cannot easily be counted. Then, they are asked to compare quantities and identify which character has “most.” This is to see whether children have difficulty understanding proportions because they focus on the total number of objects, rather than the proportion of the group. 
+
+#### This document will address the research question: How is performance different on the Discrete Block vs. Continuous Block for 6-year-olds?
+
+
+# Exploration 
+
+#### First, in order to explore the data given in the csv file, we open the file and output it to see more about the data, such as the names of the columns, the values each column has, etc. 
+
+#### From this, we can see that the variables that could help us answer the research question include SubID, AgeYears, Block, Exclude, and SelectProportion. 
+
+
+```{r}
+data <- read_csv("Most_tidy.csv")
+data
+```
+#### Now, we can use a visualization to look at the performance of the six-year-olds from their proportional responses in each block using a histogram.
+
+```{r}
+data |> 
+  filter(AgeYears == 6, Exclude != 1) |> 
+  group_by(SubID, Block) |> 
+  summarise(trials_proportion = mean(SelectProportion, na.rm = TRUE)) |> 
+  ggplot(aes(x = trials_proportion)) + geom_histogram() +
+  labs(title = "Performance of Six-Year-Olds by Block",
+    x = "Proportion of Trials with a Proportional Response",
+    y = "Number of Children"
+  ) + facet_grid(~Block)
+```
+
+
+#### These histograms show the distribution of six-year-olds performance in each block, where cont is continuous and num is discrete. Each child contributes one value per block, representing the proportion of trials on which they selected the proportional response. 
+
+#### By comparing both histograms, the visualization helps us explore whether six-year-olds performance differs between the two blocks and how much individual performance differs within each condition.
+
+
+
+
+# Communication
+### How is performance different on the Discrete Block vs. Continuous Block for 6-year-olds?
+
+
+```{r, echo = FALSE}
+age_data <- data |>  
+  filter(AgeYears == 6, Exclude != 1) |> 
+  group_by(SubID, Block) |> 
+  summarise(trials_proportional = mean(SelectProportion, na.rm = TRUE)) 
+
+avg_data <- age_data |>
+  group_by(Block) |> 
+  summarise(avg = mean(trials_proportional))
+
+ggplot(age_data, aes(x=Block, y= trials_proportional)) +
+  geom_point(pos = position_jitter(width=0.05)) +
+  geom_point(data = avg_data, 
+             aes(x=Block, y=avg), 
+             color = "red") +
+  labs(title= "Performance of Six-Year-Olds on Discrete and Continuous Blocks",
+       x= "Blocks",
+       y= "Proportion of Trials with a Proportional Response")
+
+```
+
+
+
+#### This plot shows the relationship between the performance of six-year-olds and their proportional response for continuous and discrete blocks. The red points show the average performance for six-year-olds in each block, while the other black points show their individual performance. 
+
+#### As we can see, the average is higher for the continuous block (around 60%-65%), which means the children performed better when quantities were represented by continuous amounts. This also shows that the average is lower in the discrete block (around 30%), which means the children performed worse when quantities were represented by countable objects.
+
+#### The plot also shows the individual performance of the children between the continuous and discrete blocks. By looking at the distribution of the black points, we can see there is more of cluster higher on the continuous block, whereas there is cluster lower on the discrete block. This adds to the results from the red points which shows that more children individually performed better with the continuous block compared to the discrete block. However, the performance within each block individually still varies throughout. 
+
