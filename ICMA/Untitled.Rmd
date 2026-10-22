@@ -264,5 +264,63 @@ ggplot(mpg, aes(x = displ, y = hwy)) +
 #### The default `scales` value is "fixed".
 
 
+# ICMA 10/20/26
+
+```{r}
+
+ggplot(mpg, aes(x = displ, y = hwy)) +
+  geom_point() +
+  geom_hline(
+    yintercept = 30, color = "red", linetype = "dashed") +
+  annotate(
+    geom = "text",
+    x = 5,
+    y = 32, 
+    label = "At 30 mpg",
+    color = "red"
+  ) + labs(title = "Engine Size vs Highway Fuel Economy",
+            x = "Engine Displacement (L)",
+            y = "Highway Fuel Economy (mpg)"
+  )
+
+```
+
+
+```{r}
+diamonds |> 
+  ggplot(aes(x=cut)) + 
+  geom_bar(fill = "skyblue") + 
+  geom_text(
+    stat = "count",
+    aes(label = after_stat(count)),
+    vjust = -0.5
+  ) + theme_dark() + 
+  labs(title = "Count of Diamonds by Cut",
+       x = "Diamond Cut",
+       y = "Count"
+  )
+```
+
+#### One communication issue is having no title and axis labels, so the reader doesn't know what the plot is measured by and what it is trying to potray. Also, there is no context so it is difficult for the reader to understand the graph better.
+
+#### You can resolve this by adding a title and axis labels as well as more data points or annotations so it would be easier for the reader to understand the context of the graph better.
+
+
+```{r}
+ggplot(mpg, aes(x = displ, y = hwy)) + 
+  geom_point(color = "blue") + 
+  theme_dark() + 
+  theme(
+    panel.grid.major = element_line(
+      color = "black",
+      linetype = "dotted"
+    )
+  ) + labs( title = "Engine Size vs Highway Fuel Economy",
+            x ="Engine Displacment (L)",
+            y = "Highway Fuel Economy (mpg)")
+```
+
+
+
 
 
