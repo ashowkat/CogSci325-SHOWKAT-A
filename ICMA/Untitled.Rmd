@@ -374,8 +374,10 @@ fruit |> str_view("(.)\\1\\1\\1")
 ```
 #### `(.)[a-z](.).*\2\1` means any fruit/name/word that has any character followed by a letter a-z followed by any character followed by another character that occurs zero or more times and then followed by that second (.) group and then followed by that first character of the string.
 ```{r}
-fruit |> str_view("(.)[a-z](.).*\\2\\1") 
+distinct_baby_names |> str_view("(.)[a-z](.).*\\2\\1") 
 ```
+
+
 
 
 
