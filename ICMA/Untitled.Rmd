@@ -321,6 +321,62 @@ ggplot(mpg, aes(x = displ, y = hwy)) +
 ```
 
 
+# ICMA 10/29/26
+
+
+### ICMA Excercise 1:
+
+Let's go back to using our `str_` functions on our `fruit` dataset but this time we'll use more complex regular expressions
+
+#### filter to keep only names that begin with the letter f: 
+```{r}
+str_view(fruit, "^f")
+```
+
+#### filter to keep only names that begin or end with the letter a:
+```{r}
+str_view(fruit, "^a|a$")
+```
+
+#### filter to keep only names that start with a vowel:
+```{r}
+str_view(fruit,"^[aeiou]" )
+```
+
+#### filter to keep only names that start with a consonant, followed by a vowel:
+```{r}
+str_view(fruit, "^[^aeiou][aeiou]")
+```
+
+
+### ICMA Exercise 2:
+
+
+#### `^.*$` means any fruit/name/word that starts and ends with 0 or more characters.
+```{r}
+fruit |> str_view("^.*$") 
+```
+#### `[abcdefg]+` means any fruit/name/word that has a letter from a-g one or more times.
+```{r}
+fruit |> str_view("[abcdefg]+") 
+```
+#### `[abcdefg][zyxwvuts]` means any fruit/name/word that contains a letter  a-g followed by a letter s-z.
+```{r}
+fruit |> str_view("[abcdefg][zyxwvuts]") 
+```
+#### `\..\..\..` means any fruit/name/word that has a period followed by any character and then a period followed by any character and then another period followed by any character.
+```{r}
+fruit |> str_view('\..\..\..') 
+```
+#### `(.)\1\1\1` means any fruit/name/word that has any character 4 times.
+```{r}
+fruit |> str_view("(.)\\1\\1\\1") 
+```
+#### `(.)[a-z](.).*\2\1` means any fruit/name/word that has any character followed by a letter a-z followed by any character followed by another character that occurs zero or more times and then followed by that second (.) group and then followed by that first character of the string.
+```{r}
+fruit |> str_view("(.)[a-z](.).*\\2\\1") 
+```
+
 
 
 
