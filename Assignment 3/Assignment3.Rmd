@@ -1,20 +1,46 @@
 ---
 title: "Assignment 3"
-author: "Aleezah Showkat"
+author: ""
 date: "2026-10-26"
 output: html_document
 ---
 
 ```{r setup, include=FALSE}
-knitr::opts_chunk$set(echo = TRUE)
+library(tidyverse)
+library(ggplot2)
 ```
 
-# Section 1
+# Set Up
+```{r}
+study1 <- read_csv("Study1_data-1.csv")
+study2 <- read_csv("Study2_data-1.csv")
+study3 <- read_csv("Study3_data.csv")
+```
 
-# Section 2
 
-# Section 3
+# Figure 2 and Figure 3
 
-# Section 4
+```{r}
+#ggplot(study1, study2, study3) +
+  #geom_histogram(bins = 30, fill = "skyblue", color = "white")
+
+```
+
+#### This plots shows... 
+
+```{r}
+
+#ggplot() +
+ # geom_point()
+
+```
+
+#### This plots shows... 
+
+
+
+# Explanatory Analysis
+
+# Explanatory Text Analysis
 
 
