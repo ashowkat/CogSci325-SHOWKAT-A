@@ -15,32 +15,115 @@ library(ggplot2)
 study1 <- read_csv("Study1_data-1.csv")
 study2 <- read_csv("Study2_data-1.csv")
 study3 <- read_csv("Study3_data.csv")
+
+study1 <- study1 |> 
+  filter(attention == "instructions")
+study2 <- study2 |> 
+  filter(attention == "instructions")
+study3 <- study3 |> 
+  filter(attention == "instructions")
+
+data <- bind_rows(
+  study1 |> mutate(study = "Study 1"),
+  study2 |> mutate(study = "Study 2"),
+  study3 |> mutate(study = "Study 3"))
+
+progress_belief_data <- data |>
+  group_by(study, `progress-belief`) |>
+  summarise(count = n()) |>
+  mutate(percentage = count/sum(count)*100)
+
+head(progress_belief_data)
 ```
+
+
+
+
+
 
 
 # Figure 2 and Figure 3
 
 ```{r}
-#ggplot(study1, study2, study3) +
-  #geom_histogram(bins = 30, fill = "skyblue", color = "white")
-
+ggplot(progress_belief_data, aes(x = study, y = percentage, fill = `progress-belief`)) +
+  geom_bar(stat = "identity", position = "stack") +
+  coord_flip() +
+  labs(title = "Percentage of Belief in Moral Progress Across Three Studies",
+       x = "",
+       y = "Percentage",
+       fill = "Belief in Progress")
 ```
 
-#### This plots shows... 
+
+#### This plot shows the percentage of participants in studies 1, 2, and 3 who believe that moral progress occurs. As the bar chart shows, majority of participants answered yes for each study. Study 3 shows the highest percentage of yes responses, while Study 1 had the lowest. The results of these studies suggest that participants generally believe that moral progress is possible.
 
 ```{r}
+figure3 <- bind_rows(study1 |> 
+    mutate(mechanism_score = humanprogress.mean,
+    subscale = "Human Mechanism"),
+  study1 |> mutate(
+    mechanism_score = inevitableprogress.mean,
+    subscale = "Unspecified Mechanism"))
 
-#ggplot() +
- # geom_point()
-
+ggplot(figure3,
+       aes(x = mechanism_score,
+           y = `humanintervention-mean`,
+           color = subscale)) +
+  geom_point(position = "jitter") +
+  geom_smooth(method = "lm") +
+  labs(title = "Scores on the Mechanisms of Moral Progress and Personal Intervention",
+       x = "Mechanism of Moral Progress: Subscale Score",
+       y = "Personal Intervention Score",
+       color = "Subscale")
 ```
 
-#### This plots shows... 
 
+#### This plot shows the relationship between the subscale scores on the beliefs about the mechanisms of moral progress and their beliefs about personal intervention. The regression lines shown on the scatterplot illustrate that stronger beliefs in human-driven moral progress are associated with greater beliefs in the importance of personal intervention. However, the relationship is weaker for the Unspecified Mechanism subscale.
 
 
 # Explanatory Analysis
 
+```{r}
+intervention <- bind_rows(
+  study1 |> mutate(
+    intervention_score = `humanintervention-mean`,
+    intervention_type = "Human Intervention"),
+  study1 |> mutate(
+    intervention_score = `divineintervention-mean`,
+    intervention_type = "Divine Intervention"))
+
+
+ggplot(intervention, aes(x = intervention_score, fill = intervention_type)) +
+  geom_histogram(bins = 15, color = "black") +
+  facet_wrap(~intervention_type) +
+  labs(title = "Distribution of Human and Divine Intervention Scores",
+       x = "Average Intervention Score",
+       y = "Number of Participants",
+       fill = "Intervention Type")
+```
+
+
+#### For this, I am asking the question: How do participants' beliefs about human intervention compare with their beliefs about divine intervention? I wanted to explore this to see whether participants believe moral progress is driven more by human intervention or divine intervention. I chose this question because I thought it would be interesting to see how the participants' beliefs differ between human and divine intervention, especially since it is my first time seeing real data about this kind of topic.
+
+
+#### To answer this question, I made two histograms using facet_grid and the data from study 1 to compare the distributions of participants' scores for human and divine intervention. The histograms show the comparison between the scores that participants gave for Divine vs Human intervention. As we can see, there were many participants who gave an average score of 0-2 for divine intervention compared to human intervention.
+
 # Explanatory Text Analysis
+
+```{r}
+study3 <- study3 |>
+  mutate(edu = str_detect(`mechanism_open-ended`, regex("education", ignore_case=TRUE)))
+
+ggplot(study3, aes(x = edu)) +
+  geom_bar(fill = "purple") +
+  labs(title = "Participants Who Mentioned Education",
+       x = "Mentioned Education",
+       y = "Number of Participants")
+```
+
+
+#### For this, I was interested in seeing how many times the word "education" was mentioned by participants in their explanation for how moral progress occurs. I decided to go with this because I saw the word "education" from a few of the responses in study 3 and I believe that there is a connection between education and moral compass, so I was interested in seeing visually how the participants thought about it as well. To find how many times "education" is mentions in the responses, I used the str_detect() function from the stringr package to search Study 3 responses for the word "education".
+
+#### From the chart, we can see that there were around 30 participants out of around 300 participants that mentioned "education", while the rest didn't. I made a bar chart to visually show the different in the number of responses that included the word "education" compared to those who didn't.
 
 
