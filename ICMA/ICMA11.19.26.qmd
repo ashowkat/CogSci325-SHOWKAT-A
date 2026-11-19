@@ -1,0 +1,52 @@
+---
+title: "ICMA 11/19/26"
+author: "Aleezah Showkat"
+format: 
+  html: default
+  docx: default
+  revealjs: 
+    incremental: true
+    theme: moon
+editor: visual
+---
+```{r}
+library(ggplot2)
+
+```
+
+
+## Quarto
+
+## Running Code
+
+When you click the **Render** button a document will be generated that includes both content and the output of embedded code. You can embed code like this:
+
+```{r}
+1 + 1
+```
+
+You can add options to executable code like this
+
+
+```{r}
+#| echo: false
+2 * 2
+```
+
+::: {.nonincremental}
+The `echo: false` option disables the printing of code (only output is displayed).
+:::
+
+# Data 
+
+## Cars
+
+This is horsepower as a function of displacement. 
+
+```{r}
+#| echo: true
+mtcars |> 
+  ggplot(aes(x=disp,y=hp)) + 
+  geom_jitter()
+```
+

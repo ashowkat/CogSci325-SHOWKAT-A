@@ -4,13 +4,14 @@ output: html_notebook
 author: "Aleezah Showkat"
 date: "2026-09-03"
 ---
-# ICMA Sep 3 2026 
+
+# ICMA Sep 3 2026
 
 ```{r}
 plot(cars)
 ```
 
-## The plot shows the relationship between the speed and distance of cars.  
+## The plot shows the relationship between the speed and distance of cars.
 
 # ICMA 9/10/2026
 
@@ -28,6 +29,7 @@ ggplot(data = PlantGrowth, mapping = aes(y=weight, x=group)) +
   geom_point()
 
 ```
+
 ## This is tidy data since each variable forms a column, each observation forms a row, and each cell is a single measurement.
 
 ```{r}
@@ -37,7 +39,6 @@ ggplot(data = PlantGrowth, mapping = aes(y=weight, x=group)) +
                fun.data = "mean_se",
                color = "purple")
 ```
-
 
 # ICMA (9/15/2026): Box and Whiskers Plot
 
@@ -64,7 +65,6 @@ flights |>  arrange(desc(month))
 
 ```
 
-
 ```{r}
 flights |> 
   filter(arr_delay > 120 & dep_delay <= 0) |> 
@@ -76,13 +76,14 @@ flights |>
   #filter(arr_delay > 120 & dep_delay <= 0)
 ```
 
-# ICMA 9/17/26: slice_ examples
+# ICMA 9/17/26: slice\_ examples
 
 ```{r}
 flights |> 
   group_by(month) |> 
   slice_max(dep_delay, n=2)
 ```
+
 ```{r}
 flights |> 
   group_by(month) |> 
@@ -96,6 +97,7 @@ flights |>
   scale_x_continuous(breaks = 1:12) +
   ylim(0, 0.55)
 ```
+
 # ICMA 9/22/26 : Spacing Examples
 
 ```{r chnk-lbl, echo=TRUE}
@@ -114,6 +116,7 @@ delay_summary <- flights |>
 ```
 
 # ICMA 9/28/26
+
 ```{r}
 billboard |> 
   pivot_longer(cols = wk1:wk76,
@@ -132,8 +135,6 @@ billboard |>
                values_drop_na = TRUE)
 ```
 
-
-
 # ICMA 9/29/26
 
 ```{r}
@@ -147,8 +148,8 @@ class_data
 # ICMA 10/8/26
 
 ## ICMA question: what's the difference between these two code chunks? Are the outputs the same?
-### The first code chunk uses mapping for aes whereas the second chunk doesn't, however, the outputs are the same.
 
+### The first code chunk uses mapping for aes whereas the second chunk doesn't, however, the outputs are the same.
 
 ```{r}
 mpg |> 
@@ -163,6 +164,7 @@ mpg |>
 ```
 
 ## ICMA question: what are these warnings about and why should we worry about them?
+
 ### These warnings explain that the code is using too many shapes for the manufacturers (since it's trying to use more shapes than there are in ggplot2). We should worry about them because it means that some of the manufacture points won't show up as there isn't a shape for them to be plotted with.
 
 ```{r}
@@ -220,6 +222,7 @@ ggplot(mpg, aes(x = displ, y = hwy)) +
 ggplot(mpg, aes(x = displ, y = hwy)) +
   geom_jitter(width = 0.05,height=0.05)
 ```
+
 ```{r}
 ggplot(mpg, aes(x = displ, y = hwy)) + 
   geom_point() +
@@ -230,8 +233,9 @@ ggplot(mpg, aes(x = displ, y = hwy)) +
 ?facet_grid
 ```
 
-## What does the "scales" option do and what values does it take? 
-#### The scales option has default "fixed" and takes in "free_x" or "free_y" or "free". It changes the scales based on if you want to change which scales are shared across all the facets or if they should vary across rows, cols, or both. 
+## What does the "scales" option do and what values does it take?
+
+#### The scales option has default "fixed" and takes in "free_x" or "free_y" or "free". It changes the scales based on if you want to change which scales are shared across all the facets or if they should vary across rows, cols, or both.
 
 ```{r}
 ggplot(mpg, aes(x = displ, y = hwy)) + 
@@ -257,12 +261,11 @@ ggplot(mpg, aes(x = displ, y = hwy)) +
 
 ```
 
-#### "fixed" makes the x axis have a larger scale which makes the points more condensed. "free_x" has a smaller scale at the beginning which spreads the points along the x axis more. "free_y" condenses the scale in the middle which spread the outer points out more across the y axis. "free" varies the scale along the x and y axis. 
+#### "fixed" makes the x axis have a larger scale which makes the points more condensed. "free_x" has a smaller scale at the beginning which spreads the points along the x axis more. "free_y" condenses the scale in the middle which spread the outer points out more across the y axis. "free" varies the scale along the x and y axis.
 
 #### Based on how the scale is varied, it could make it easier to analyze the data and see it across varied scales as the points are more condensed on one scale and spread out on another scale.
 
 #### The default `scales` value is "fixed".
-
 
 # ICMA 10/20/26
 
@@ -285,7 +288,6 @@ ggplot(mpg, aes(x = displ, y = hwy)) +
 
 ```
 
-
 ```{r}
 diamonds |> 
   ggplot(aes(x=cut)) + 
@@ -305,7 +307,6 @@ diamonds |>
 
 #### You can resolve this by adding a title and axis labels as well as more data points or annotations so it would be easier for the reader to understand the context of the graph better.
 
-
 ```{r}
 ggplot(mpg, aes(x = displ, y = hwy)) + 
   geom_point(color = "blue") + 
@@ -320,59 +321,70 @@ ggplot(mpg, aes(x = displ, y = hwy)) +
             y = "Highway Fuel Economy (mpg)")
 ```
 
-
 # ICMA 10/29/26
-
 
 ### ICMA Excercise 1:
 
 Let's go back to using our `str_` functions on our `fruit` dataset but this time we'll use more complex regular expressions
 
-#### filter to keep only names that begin with the letter f: 
+#### filter to keep only names that begin with the letter f:
+
 ```{r}
 str_view(fruit, "^f")
 ```
 
 #### filter to keep only names that begin or end with the letter a:
+
 ```{r}
 str_view(fruit, "^a|a$")
 ```
 
 #### filter to keep only names that start with a vowel:
+
 ```{r}
 str_view(fruit,"^[aeiou]" )
 ```
 
 #### filter to keep only names that start with a consonant, followed by a vowel:
+
 ```{r}
 str_view(fruit, "^[^aeiou][aeiou]")
 ```
 
-
 ### ICMA Exercise 2:
 
-
 #### `^.*$` means any fruit/name/word that starts and ends with 0 or more characters.
+
 ```{r}
 fruit |> str_view("^.*$") 
 ```
+
 #### `[abcdefg]+` means any fruit/name/word that has a letter from a-g one or more times.
+
 ```{r}
 fruit |> str_view("[abcdefg]+") 
 ```
-#### `[abcdefg][zyxwvuts]` means any fruit/name/word that contains a letter  a-g followed by a letter s-z.
+
+#### `[abcdefg][zyxwvuts]` means any fruit/name/word that contains a letter a-g followed by a letter s-z.
+
 ```{r}
 fruit |> str_view("[abcdefg][zyxwvuts]") 
 ```
+
 #### `\..\..\..` means any fruit/name/word that has a period followed by any character and then a period followed by any character and then another period followed by any character.
+
 ```{r}
 fruit |> str_view('\..\..\..') 
 ```
+
 #### `(.)\1\1\1` means any fruit/name/word that has any character 4 times.
+
 ```{r}
 fruit |> str_view("(.)\\1\\1\\1") 
 ```
+
 #### `(.)[a-z](.).*\2\1` means any fruit/name/word that has any character followed by a letter a-z followed by any character followed by another character that occurs zero or more times and then followed by that second (.) group and then followed by that first character of the string.
+
 ```{r}
 distinct_baby_names |> str_view("(.)[a-z](.).*\\2\\1") 
 ```
@@ -452,7 +464,7 @@ trials <- trials |>  mutate(
 trials |>  filter(has_response)
 ```
 
-#### 5.2 
+#### 5.2
 
 ```{r}
 
@@ -468,17 +480,10 @@ ggplot(trials, aes(x = , y = condition, fill = condition)) +
 
 # Use any() and all()
 
-For each participant, calculate whether: 
-- Any response is missing.
-- Any recorded answer is incorrect.
-- All recorded answers are correct.
-- All match trials have known, correct answers.
+For each participant, calculate whether: - Any response is missing. - Any recorded answer is incorrect. - All recorded answers are correct. - All match trials have known, correct answers.
 
 ```{r}
 trials |> group_by(participant) |> 
   summarise(any_missing = all(!is.na(rt_ms)))
   
 ```
-
-
-
