@@ -5,7 +5,7 @@ format:
   html: default
   docx: default
   revealjs: 
-    incremental: true
+    incremental: true 
     theme: moon
 editor: visual
 ---
