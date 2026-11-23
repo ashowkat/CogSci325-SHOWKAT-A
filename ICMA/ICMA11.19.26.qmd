@@ -9,11 +9,11 @@ format:
     theme: moon
 editor: visual
 ---
+
 ```{r}
 library(ggplot2)
 
 ```
-
 
 ## Quarto
 
@@ -27,21 +27,20 @@ When you click the **Render** button a document will be generated that includes 
 
 You can add options to executable code like this
 
-
 ```{r}
 #| echo: false
 2 * 2
 ```
 
-::: {.nonincremental}
+::: nonincremental
 The `echo: false` option disables the printing of code (only output is displayed).
 :::
 
-# Data 
+# Data
 
 ## Cars
 
-This is horsepower as a function of displacement. 
+This is horsepower as a function of displacement.
 
 ```{r}
 #| echo: true
@@ -49,4 +48,3 @@ mtcars |>
   ggplot(aes(x=disp,y=hp)) + 
   geom_jitter()
 ```
-
