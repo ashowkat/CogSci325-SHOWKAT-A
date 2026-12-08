@@ -1,0 +1,176 @@
+---
+title: "Assignment 4"
+author: ""
+output:
+  revealjs::revealjs_presentation:
+    theme: moon
+---
+
+## Research Question
+
+Does effect size for the relation between math anxiety and math achievement vary between continents and grades?
+
+## The Dataset
+
+The dataset we are exploring today from Barroso et al.(2021) uses a meta-analysis, which combines results from many separate studies to see if a consistent pattern shows up. The data includes the studies and effect sizes. Each effect size (Fisher's z) describes the relation between math anxiety and math achievement. A negative value for the effect size means that more math anxiety goes with lower math achievement.
+
+```{r setup, include=FALSE}
+library(ggplot2)
+library(tidyverse)
+library(psymetadata)
+```
+
+```{r exploration, include=FALSE}
+head(barroso2021)
+```
+
+```{r exploration2, include=FALSE}
+#checking the columns that are NA in the dataset
+colSums(is.na(barroso2021))
+```
+
+```{r exploration3, include=FALSE}
+#getting the group sizes and # of distinct studies per continent/grade
+barroso2021 |> 
+  group_by(continent) |> 
+  summarise(n_effects = n(),
+            n_studies = n_distinct(study_id), 
+            mean_yi = mean(yi))
+#from this, we see that the first row has -999 for continent which means we should change it to NA 
+```
+
+```{r exploration4, include=FALSE}
+#turning the continents to NA if they are set as -999 and dropping them
+data <- barroso2021 |>
+  mutate(continent = na_if(continent, -999)) |>
+  drop_na(continent, grade, yi) |> 
+  #creating labels for each of the corresponding continents
+  mutate(continent = 
+           factor(continent,
+                  levels = 1:6,
+                  labels = c("North America", "South America",
+                             "Europe", "Asia", "Africa", "Oceania")),
+    #creating labels for the grades as well, so it will be easier to decipher in our plots
+    grade = factor(grade,
+                   levels = 1:6,
+                   labels = c("1-2", "3-5", "6-8", "9-12", "College", "Adults"))
+  )
+```
+
+```{r exploration5, include=FALSE}
+#getting the distinct study ids
+n_studies <- n_distinct(data$study_id)
+#getting the total # of rows to get the total # of data points for effect sizes
+n_effects <- nrow(data)
+#getting the mean of all effect sizes
+mean_all <- mean(data$yi)
+
+#from this, I saw that there are 220 distinct study ids, 741 data points for effect sizes, and the mean for all effect sizes is around -0.248897
+
+#since the mean for effect sizes is around -0.249, I can use this as a guide to see how each continents effect size follows this 
+
+#getting the range since I'm breaking the plot into 2 plot, so both plots can use the same y-axis range
+y_range <- range(data$yi)
+```
+
+## This is the overall mean of the effect size over all six continents in the dataset. Since it is negative, this tells us that on average, more math anxiety goes with lower math achievement for the six continents. 
+```{r}
+mean_all <- mean(data$yi)
+mean_all
+```
+
+
+
+## To answer the research question, I created two plots which compare the effect size for each grade level group of the 6 continents in the dataset: North America, Europe, Asia, South America, Africa, and Oceania. I chose to create two plots instead of one plot altogether to make it easier to visually compare. I split the continents into two groups based on if they had a similar amount of data points.
+
+
+## This first plot compares the effect size for the grade level groups of North America, Europe, and Asia, which had the most data points in the dataset. Each continent is separated by their own color. Each of colored dots are one effect size and each of the black dots are the means for each grade group. The red dashed line shows the overall mean of the effect size across all six continents.
+
+## Plot 1
+
+```{r, echo=FALSE}
+data |>
+  #breaking the plot so this plot will have North America, Europe, and Asia since they have the similar amount of data points
+  filter(continent == "North America" | continent == "Europe" | continent == "Asia") |>
+  #the x axis will be the grade groups and the y axis will be effect size
+  ggplot(aes(x = grade, y = yi, color = continent)) +
+  #putting a dotted line at y=0 -- this shows that there is no relation between math anxiety and math achievement
+  geom_hline(yintercept = 0, linetype = "dotted") +
+  #putting a dashed red line at the overall mean for effect sizes as a reference 
+  geom_hline(yintercept = mean_all, linetype = "dashed", color = "red") +
+  annotate("text", x="6-8", y = mean_all + 0.12, label = "Overall Mean for All 6 Continents", color = "red", size = 2 ) +
+  #using a jitter plot to see the clusters of dots for effect size for each grade group
+  geom_jitter(width = 0.15, alpha = 0.5) +
+  #creating black dots for the means for each grade group
+  stat_summary(fun = mean, geom = "point", size = 2, color = "black") +
+  #using colors to visually differentiate the continents
+  scale_color_manual(values = c("pink", "orange", "yellow")) +
+  #using facet wrap so we can compare the three continents on this plot
+  facet_wrap(~continent) +
+  #using this to make sure this plot and the next plot are using the same y axis range
+  coord_cartesian(ylim=y_range) +
+  labs(
+    title = "Effect Size by Grade for North America, Europe, and Asia",
+    subtitle = "Each colored dot is one effect size, each black dot is the mean for each grade group.",
+    x = "Grade Level",
+    y = "Effect Size (Fisher-z)",
+  ) +
+  theme_minimal() + 
+  #getting rid of the legend so the plot will fit properly (and not be too squeezed together)
+  theme(legend.position = "none",
+        #tilting the x axis grade labels so that they fit properly 
+        axis.text.x = element_text(angle = 45))
+```
+
+## Conclusion from Plot 1
+
+As we can see from this plot, the means for the effect sizes for each grade group of North American stayed relatively on or below the overall mean for all six continents and were all negative. For Europe and Asia, some of the effect size means were above the overall mean, however, still below 0. This means that on average, more math anxiety goes with lower math achievement for these continents.
+
+
+
+## This second plot is the same as the previous, however it compares the effect size for the grade level groups of South America, Africa, and Oceania, which had a fewer amount of points in the dataset compared to the other three continents.
+
+## Plot 2
+
+```{r, echo=FALSE}
+data |>
+  #breaking the plot so this plot will have South America, Africa, and Oceania since they have the similar amount of data points
+  filter(continent == "South America" | continent == "Africa" | continent == "Oceania") |>
+  #the x axis will be the grade groups and the y axis will be effect size
+  ggplot(aes(x = grade, y = yi, color = continent)) +
+  #putting a dotted line at y=0 -- -- this shows that there is no relation between math anxiety and math achievement
+  geom_hline(yintercept = 0, linetype = "dotted") +
+  #putting a dashed red line at the overall mean for effect sizes as a reference 
+  geom_hline(yintercept = mean_all, linetype = "dashed", color = "red") +
+  annotate("text", x="6-8", y = mean_all + 0.06, label = "Overall Mean for All 6 Continents", color = "red", size = 2 ) +
+  #using a jitter plot to see the clusters of dots for effect size for each grade group
+  geom_jitter(width = 0.15, alpha = 0.5) +
+  #creating black dots for the means for each grade group
+  stat_summary(fun = mean, geom = "point", size = 2, color = "black") +
+   #using colors to visually differentiate the continents
+  scale_color_manual(values = c("green", "blue", "purple")) +
+  #using facet wrap so we can compare the three continents on this plot
+  facet_wrap(~continent) +
+  #using this to make sure this plot and the next plot are using the same y axis range
+  coord_cartesian(ylim=y_range) +
+  labs(
+    title = "Effect Size by Grade for South America, Africa, and Oceania",
+    subtitle = "Each colored dot is one effect size, each black dot is the mean for each grade group.",
+    x = "Grade Level",
+    y = "Effect Size (Fisher-z)"
+  ) +
+  theme_minimal() + 
+  #getting rid of the legend so the plot will fit properly (and not be too squeezed together)
+   theme(legend.position = "none",
+         #tilting the x axis grade labels so that they fit properly 
+         axis.text.x = element_text(angle = 45))
+```
+
+## Conclusion from Plot 2
+
+As we can see from this plot, the mean for the effect sizes for grade 3-5 was very close to 0 while the mean for grade 9-12 was below the overall mean. This is similar for Oceania as the mean for the College group was close to 0 while the mean for grade 9-12 was below the overall mean. For Africa, all three recorded means were close to the overall mean, with only the College group being slightly higher. However, since all of these means were still below 0, on average, more math anxiety goes with lower math achievement for these continents.
+
+
+## Final Conclusions 
+
+We can see a clear difference between the first plot and second plot since in the second plot, the grade group of 3-5 from South America and the College group from Oceania were the only continents who had a effect size closest to 0.
