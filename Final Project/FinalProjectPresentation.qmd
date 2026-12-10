@@ -10,23 +10,86 @@ format:
 editor: visual
 ---
 
-## Method/Data Source
 
-#### This should be brief. If it’s from an experiment, you might want to include an image that shows people the experimental set up, rather than using words. If it’s from a published study, you should include some information about the published study and what they did/were interested in. If you’re doing secondary data from an online source, tell us where the data came from and a bit about it (e.g., who are the participants? What were they asked? What was measured?).
-
-## Research Question
-
-
-```{r}
-1 + 1
+```{r setup, include=FALSE}
+library(tidyverse)
+library(ggplot2)
+data <- read_csv("Social_media_impact_on_life.csv")
 ```
 
-#### This should include a big research question (i.e., about the topic more generally that you want to investigate), it may be something like the motivation for choosing this data set. Depending on your dataset and how far you’ve gotten in terms of exploration, you may also have a genuine “little research question” or research “fork” (i.e., the thing you plan on testing with your data/communicating to the audience).
+```{r}
+glimpse(data)
+```
+```{r}
+colSums(is.na(data))
+```
 
-## My Exploraton
+```{r}
+data |> 
+  summarise(
+    avg_age = mean(Age),
+    avg_daily_phone_usage = mean(Daily_Usage_Hours, na.rm=TRUE),
+    avg_sleep_duration = mean(Sleep_Duration_Hours, na.rm=TRUE),
+    avg_sleep_quality = mean(Sleep_Quality_Score, na.rm=TRUE),
+    avg_stress_score = mean(Perceived_Stress_Score, na.rm=TRUE),
+    avg_mental_health_index = mean(Mental_Health_Index, na.rm=TRUE),
+    avg_gpa = mean(Academic_Performance_GPA, na.rm=TRUE)
+  )
+```
+```{r}
 
-#### This should include information about (a) the number of observations, (b) what you noticed about missing data/anything else pertinent, (c) distribution of key variable(s). This does not need to be exhaustive, but I want to see that you’ve done some exploration of the data set. This must include at least one plot, but may include more.
+ggplot(data, aes(x = Daily_Usage_Hours, 
+                 y = Sleep_Quality_Score)) +
+  geom_jitter(
+    width = 0.02,
+    height = 0.02,
+    alpha = 0.8,
+    color = "blue") +
+  geom_smooth(method = "lm", se = TRUE, color = "red") +
+  labs(
+    title = "Daily Social Media Screen Time vs Sleep Quality",
+    x = "Daily Social Media Screen Time (hrs)",
+    y = "Sleep Quality Score (1–5)") +
+  theme_minimal()
 
-## Next Steps
+```
+```{r}
 
-#### include a description of your next steps. Do you know what your primary research question/scientific communication will be about? If not, what are you going to explore next? If yes, what will it be?
+ggplot(data, aes(x = Daily_Usage_Hours,
+                        y = Sleep_Duration_Hours)) +
+  geom_point(alpha = 0.5, color = "purple") +
+  geom_smooth(method = "lm", se = TRUE, color = "red") +
+  labs(
+    title = "Social Media Screen Time and Sleep Duration",
+    x = "Daily Social Media Screen Time (hrs)",
+    y = "Sleep Duration (hrs)"
+  ) +
+  theme_minimal()
+
+```
+```{r}
+summary(data$Daily_Usage_Hours)
+
+table(data$Daily_Usage_Hours)
+```
+```{r}
+ggplot(data,
+       aes(x = Late_Night_Usage,
+           y = Sleep_Quality_Score,
+           fill = Late_Night_Usage)) +
+  geom_boxplot() +
+  labs(
+    title = "Social Media Screen Time Past Midnight vs Sleep Quality",
+    x = "Late-Night Social Media Screen Time",
+    y = "Sleep Quality Score (1-5)"
+  ) +
+  theme_minimal() +
+  theme(legend.position = "none")
+```
+
+
+
+
+
+
+
