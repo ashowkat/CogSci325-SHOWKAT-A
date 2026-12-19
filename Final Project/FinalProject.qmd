@@ -1,0 +1,177 @@
+---
+title: "How is Social Media Screen Time Associated with Sleep Quality?"
+author: "Aleezah Showkat"
+format:
+  pdf: default
+editor: visual
+---
+
+```{r setup, include=FALSE}
+library(tidyverse)
+data <- read_csv("Social_media_impact_on_life.csv") #loading in the datatset csv
+
+#grouping daily usage hours so we can compare better 
+data <- data |>
+  mutate(screen_time_groups = cut(Daily_Usage_Hours, breaks = c(0, 3, 5, 7, 9, 14)))
+```
+
+# Introduction
+
+###### Social media is a very common part of everyday life for students, which can affect their sleep quality. Sleep can be affected by social media when students use it for a long period, especially scrolling late at night. A simpler explanation is that it comes from *how much* they use it, since every hour on a screen is an hour not spent doing something else. These two explanations are hard to tell apart, because people who scroll past midnight also tend to scroll more overall.
+
+###### This journal article asks: **how is daily social media use related to student sleep, and does using social media past midnight matter beyond the total number of hours?** I also look at how usage relates to stress and mental health, and at how students themselves rate social media's overall impact on their lives.
+
+# Methods
+
+###### The data come from a survey dataset found from Kaggle, called "Impact of Social Media on Life", which can be found here: https://www.kaggle.com/datasets/harishyadav0506/impact-of-social-media-on-life.
+
+###### This dataset consists of 4,500 observations of students, ranging from high school to postgraduate level (ages 15 to 26), that records their social media habits alongside sleep duration, sleep quality, stress scores, mental well-being, and cumulative GPA.
+
+###### The main columns explored in this article are:
+
+- **Daily Social Media Usage:** hours per day (0 to 14).
+- **Late-Night Usage:** whether the student uses social media past midnight (yes/no).
+- **Sleep Duration:** hours per night
+- **Sleep Quality:** self-reported as a 1 (poor) to 5 (excellent) rating.
+- **Perceived Stress Score:** a score from 0 to 40 (0-13 is low perceived stress, 14 to 26 is moderate perceived stress, 27-40 is high perceived stress).
+- **Mental Health Index:** measured on a scale of 10 to 98 (with 98 as best well-being).
+- **Overall Impact:** students' own rating of social media's effect on their lives (Beneficial, Neutral, or Negative).
+
+###### From the dataset, perceived stress score has missing responses for 46 students, so those students are left out of the stress plot. There were also 85 missing responses for cumulative GPA, however I didn't use it for the exploration in this article. I used scatterplots with trend lines and correlations to describe their relationships. To compare late-night users with other users, I grouped students based on daily use and compared their sleep within each group.
+
+# Results
+
+## Higher Daily Social Media Use Corresponded with Less and Worse Sleep
+
+###### Students had an average of about 5.3 hours of social media screen time and 6.7 hours of sleep a day. According to Figure 1, students that had a higher screen time tend to have slept less (correlation of -0.72) and rated their sleep as worse (correlation of -0.68). This relationship is consistent across the whole range of social media usage, instead of just appearing at only the extremes. Students who slept 3.5 hours or less, all had a high social media screen time, which was at about 9 hours a day or more.
+
+
+```{r exploration, echo=FALSE, message=FALSE, warning=FALSE}
+#| fig-cap: "Daily social media usage vs sleep duration and quality."
+#| fig-subcap:
+#|   - "Sleep Duration"
+#|   - "Sleep Quality"
+#| layout-ncol: 2
+
+#Making two scatterplots to compare sleep duration and sleep quality vs social media screen time 
+# First scatterplot to show the relationship between daily usage hours and sleep duration
+ggplot(data, 
+       aes(
+         x = Daily_Usage_Hours, 
+         y = Sleep_Duration_Hours)) +
+  geom_point(
+    alpha = 0.3, 
+    color = "blue") +
+  geom_smooth(method = "lm", color = "red") + #trend line to get a more clear visual on the relationship between the two variables
+  labs(
+    x = "Daily Social Media Screen Time  (hrs)", 
+    y = "Sleep Duration (hrs)") +
+  theme_minimal()
+# Second scatterplot to show the relationship between daily usage hours and sleep quality
+ggplot(data, 
+       aes(
+         x = Daily_Usage_Hours, 
+         y = Sleep_Quality_Score)) +
+  geom_jitter(
+    height = 0.15, 
+    alpha = 0.3, 
+    color = "blue") +
+  geom_smooth(method = "lm", color = "red") + #trend line to get a more clear visual on the relationship between the two variables
+  labs(
+    x = "Daily Social Media Screen Time (hrs)", 
+    y = "Sleep Quality (1-5)") +
+  theme_minimal()
+```
+
+## Late-Night Social Media Usage Matters Little Once Total Hours are Accounted For
+
+###### According to Figure 2, students who use social media past midnight did sleep less, at about 6.4 hours a night compared to other students who had 7.1 hours of sleep. However, late-night users also spend about 1.8 more hours per day on social media (6.0 hours versus 4.3 hours). Figure 2 separates the two explanations by comparing students with similar daily use. Within each group of social media daily screen time, late-night users and other users sleep about the same amount, so the lower sleep of late-night users appears to come mostly from their heavier use overall.
+
+```{r late night exploration, echo=FALSE, message=FALSE, warning=FALSE}
+#| fig-cap: "Average sleep duration within each group of daily social media scren time, for students who do and don't use social media past midnight."
+data |>
+  group_by(screen_time_groups, Late_Night_Usage) |>
+  summarise(mean_sleep = mean(Sleep_Duration_Hours)) |>
+  ggplot(aes(
+    x = screen_time_groups, 
+    y = mean_sleep, 
+    color = Late_Night_Usage, 
+    group = Late_Night_Usage)) +
+  geom_point(size = 3) +
+  geom_line() +
+  labs(
+    x = "Daily Social Media Screen Time (hrs)", 
+    y = "Average Sleep Duration (hrs)",
+    color = "Usage Past Midnight") +
+  theme_minimal()
+```
+
+## Stress and Mental Health Follow the Same Pattern
+
+###### Daily social media use was strongly associated with higher perceived stress (correlation of 0.75) and lower mental health scores (correlation of -0.85). This is similar to the exploration with sleep as the trend is steady across the range of social media screen time.
+
+```{r exploration with stress scores, echo=FALSE, message=FALSE, warning=FALSE}
+#| fig-cap: "Daily social media use, perceived stress, and mental health index."
+#| fig-subcap:
+#|   - "Perceived Stress Score"
+#|   - "Mental Health Index"
+#| layout-ncol: 2
+#Using two scatterplots and putting them side by side for comparison
+
+#First scatterplot which shows the relationship between the daily screen time and stress score 
+ggplot(data, 
+       aes(
+         x = Daily_Usage_Hours, 
+         y = Perceived_Stress_Score)) +
+  geom_point(
+    alpha = 0.3, 
+    color = "purple") +
+  geom_smooth(
+    method = "lm", 
+    color = "red") + #red trend line to show relationship
+  labs(
+    x = "Daily Social Media Screen Time (hrs)", 
+    y = "Perceived Stress Score (0-40)") +
+  theme_minimal()
+#Second scatterplot to show relationship between daily screen time and mental health index
+ggplot(data, 
+       aes(
+         x = Daily_Usage_Hours, 
+         y = Mental_Health_Index)) +
+  geom_point(
+    alpha = 0.3, 
+    color = "purple") +
+  geom_smooth(
+    method = "lm", 
+    color = "red") + #red trend line to show relationship
+  labs(
+    x = "Daily Social Media Screen Time (hrs)", 
+    y = "Mental Health Index (10-98)") +
+  theme_minimal()
+```
+
+## Students Mostly See Social Media as Beneficial, Until Usage Gets Heavy
+
+###### Overall, 82% of students rated social media's impact on their lives as beneficial, even though the students that had a higher screen time also had worse sleep and well-being. This is less contradictory than it first looks, because the ratings depend strongly on usage level (Figure 4). Almost all students using social media for 5 hours or less per day call it beneficial, whereas only a few of the students who use it more than 9 hours do.
+
+```{r overall impact exploration, echo=FALSE, message=FALSE, warning=FALSE}
+#| fig-cap: "Students' view of social media's overall impact by groups of daily screen time."
+#stacked bar plot to show relationship between the students opinion of overall impact and the proportion of students who said it for each group of social media screen time 
+ggplot(data, 
+       aes(
+         x = screen_time_groups, #using the social media groups we made in setup chunk
+         fill = Overall_Impact)) +
+  geom_bar(position = "fill") +
+  scale_fill_manual(values = c(Beneficial = "darkgreen", Neutral = "yellow", Negative = "red")) + #coloring in the bars based on the overall impact, beneficial is green to show its good, neutral is yellow, and negative is red to show its bad
+  labs(
+    x = "Daily Social Media Screen Time (hrs)", 
+    y = "Proportion of Students",
+    fill = "Overall Impact") +
+  theme_minimal()
+```
+
+# Conclusion
+
+###### From the exploration of data and the figures in this article, there is a clear pattern in the data that the more hours students spend on social media each day, the less they sleep, the worse they rate their sleep, and the more stressed and lower in mental health well-being they report being. Late-night usage looks like a marker of higher social media usage, rather than an independent cause of poor sleep, because the sleep difference mostly disappears when we compare students with similar daily hours. For students trying to have a higher sleep quality and duration, the data points to total time on social media as the more useful thing to look at instead of what the time is.
+
+###### However, there are many limitations from this dataset which could impact these conclusions/results. The data is from a survey which is cross-sectional and self-reported, so I can't truly tell whether a higher social media screen time disrupts sleep, if poor sleep and stress cause students to use their phones more, or if there is another cause for both. Daily social media usage had a maximum of 14 hours, which could have the capped the group with the highest screen time and skewed the data.

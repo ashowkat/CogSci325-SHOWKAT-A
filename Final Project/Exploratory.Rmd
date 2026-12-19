@@ -1,0 +1,116 @@
+---
+title: "ExploratoryFinal"
+author: "Aleezah Showkat"
+date: "2026-12-18"
+output: html_document
+---
+
+
+```{r setup, include=FALSE}
+library(tidyverse)
+library(ggplot2)
+data <- read_csv("Social_media_impact_on_life.csv") #loading in the csv file
+```
+
+# Data Exploration
+
+```{r}
+#Here is a glimpse of the data which tells us the column titles and how many rows of data there are
+glimpse(data)
+```
+### There are 16 columns in this dataset and 4,500 observations.
+### The main columns that are important for my exploration are Daily_Usage_Hours, Sleep_Duration_Hours, Sleep_Quality_Score.
+#### Other columns that could be interesting to explore are Weekend_Extra_Hours, Late_Night_Usage, Perceived_Stress_Score, and Mental_Health_Index.
+
+```{r}
+#Here are the columns have observations that are na in the dataset
+colSums(is.na(data))
+```
+### There are 46 observations in the Perceived_Stress_Score and 85 observations in Academic_Performance_GPA that are NA.
+#### This is due to students leaving answers for this blank in the survey.
+
+```{r}
+#These are the means of the most important columns for my exploration
+data |> 
+  summarise(
+    avg_age = mean(Age), 
+    avg_daily_phone_usage = mean(Daily_Usage_Hours, na.rm=TRUE),
+    avg_sleep_duration = mean(Sleep_Duration_Hours, na.rm=TRUE),
+    avg_sleep_quality = mean(Sleep_Quality_Score, na.rm=TRUE),
+    avg_stress_score = mean(Perceived_Stress_Score, na.rm=TRUE),
+    avg_mental_health_index = mean(Mental_Health_Index, na.rm=TRUE),
+    avg_gpa = mean(Academic_Performance_GPA, na.rm=TRUE)
+  )
+```
+### These means tell us that the average daily phone usage is around 5.3 hours, average sleep duration is 6.7 hours, and average sleep quality is 2.47. 
+#### Since average sleep quality is measured in a scale of 1-5 (1 is poor and 5 is excellent), this was the only average that was lower than I thought it would be. The average mental health index was around 79.87, which was slightly higher that I would've thought it would be, considering it is measure on a scale from 10-98 (with 10 being worse well-being and 98 being best well-being). Also, it is interesting to see that the average perceived stress score is around 13.5, which is slightly higher than the threshold to be considered as low perceived stress (the threshold is 0-13, while 14-26 is considered moderate perceived stress).
+#### It is also important to note that a majority of these metrics are self-reported.
+
+```{r}
+#A jitter plot to the relationship between the daily usage hours and sleep quality scores
+ggplot(data, aes(x = Daily_Usage_Hours, 
+                 y = Sleep_Quality_Score)) +
+  geom_jitter(
+    width = 0.02,
+    height = 0.02,
+    alpha = 0.8,
+    color = "blue") +
+  geom_smooth(method = "lm", se = TRUE, color = "red") + #trend line to get a more clear visual on the relationship between the two variables
+  labs(
+    title = "Daily Social Media Screen Time vs Sleep Quality",
+    x = "Daily Social Media Screen Time (hrs)",
+    y = "Sleep Quality Score (1–5)") +
+  theme_minimal()
+```
+
+### This plot shows the relationship between participant's daily social media screen time in hours and their sleep quality score. 
+#### As we can see with the red trend line, there is a negative relationship between the both, which means as the daily social media screen time increases, the sleep quality score decreases.
+
+#### One interesting observation is that the participant's who have a sleep quality score of 5 (which is the max/best), only have a screen time between 0-5, whereas the participant's who have a sleep quality score of 1, have a screen time of 0 to 14 hours. 
+
+```{r}
+#This is another scatter plot to show the relationship between screen time and sleep duration
+ggplot(data, aes(x = Daily_Usage_Hours,
+                        y = Sleep_Duration_Hours)) +
+  geom_point(alpha = 0.5, color = "purple") +
+  geom_smooth(method = "lm", se = TRUE, color = "red") +
+  labs(
+    title = "Social Media Screen Time and Sleep Duration",
+    x = "Daily Social Media Screen Time (hrs)",
+    y = "Sleep Duration (hrs)"
+  ) +
+  theme_minimal()
+
+```
+
+### This plot shows the relationship between daily social media screen time (in hours) and sleep duration (in hours). I also included a trend line in red to see the relationship easier.
+
+#### As we can see from the plot, there is a negative trend between the social media screen time and sleep duration. This follows the same relationship from the plot before. We can also see that there is a bigger concentration of points from 0 to ~7 hours of social media screen time which corresponds to the 5 to 9 area of sleep duration. This means the more hours of sleep the participant's got, the less hours the spent on social media. We can also see that there is another cluster of observations at the 14 hour mark of screen time. After looking more into the dataset, I found out that this cluster is due to the fact that 14 hour was the max the partcipant's could answer for this question on the survey. It is also interesting to see that the observations that had a 10+ hour of screen time were the only ones that had a sleep duration of 3 hours (whereas everyone who had less than 10 hours of screen time had a higher sleep duration than 3 hours). 
+
+```{r}
+#Here is a summary of the daily usage hours column to find the max and min
+summary(data$Daily_Usage_Hours)
+#Here is a summary of the sleep duration hours column to find the max and min
+summary(data$Sleep_Duration_Hours)
+```
+### These statistics/summary tells us the min and max for the daily usage hours and sleep duration hours. This is to make sure that the cluster on the right from the purple scatterplot above are due to the max and not another cause. 
+
+```{r}
+#This is a boxplot to show the relationship between whether people used social media past midnight and their sleep quality. 
+ggplot(data,
+       aes(x = Late_Night_Usage,
+           y = Sleep_Quality_Score,
+           fill = Late_Night_Usage)) +
+  geom_boxplot() +
+  labs(
+    title = "Social Media Past Midnight vs Sleep Quality",
+    x = "Late-Night Social Media Screen Time",
+    y = "Sleep Quality (1-5)"
+  ) +
+  theme_minimal() +
+  theme(legend.position = "none")
+```
+
+### These boxplots show the relationship between whether people used social media past midnight and their sleep quality. 
+
+#### If the participant used social media past midnight, they answered true, and if they didn't, they answered false. As we can see from the boxplot for false, middle 50% of observations for sleep scores are between 2 and 3 whereas the middle 50% of sleep scores between 1 and 3 for true. This means that a lot more participants who used social media past midnight had a sleep score of 1 than those who didn't. 
